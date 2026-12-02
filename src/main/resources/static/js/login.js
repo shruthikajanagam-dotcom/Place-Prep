@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", function () {
         loginButton.textContent = "Signing in...";
 
         try {
-            const response = await fetch("http://localhost:8080/api/students/login", {
+            const response = await fetch("/api/students/login", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

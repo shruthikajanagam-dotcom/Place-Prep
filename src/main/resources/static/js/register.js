@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         try {
             const response = await fetch(
-                "http://localhost:8080/api/students/register",
+                "/api/students/register",
                 {
                     method: "POST",
                     headers: {
