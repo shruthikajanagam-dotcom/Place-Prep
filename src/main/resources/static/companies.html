@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlacePrep | Companies</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-page">
+
+    <aside class="sidebar">
+        <a href="dashboard.html" class="logo">Place<span>Prep</span></a>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="companies.html" class="active">Companies</a>
+            <a href="applications.html">My Applications</a>
+            <a href="preparation.html">Interview Preparation</a>
+            <a href="resume.html">Resume Tools</a>
+            <a href="profile.html">My Profile</a>
+        </nav>
+
+        <button type="button" id="logoutButton" class="logout-button">
+            Logout
+        </button>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-header">
+            <div>
+                <p class="eyebrow">CAREER OPPORTUNITIES</p>
+                <h1>Placement Companies</h1>
+                <p class="muted">Explore companies and prepare for interviews.</p>
+            </div>
+        </header>
+
+        <section class="dashboard-section">
+            <h2>Available Companies</h2>
+
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-icon">TCS</div>
+                    <h3>Tata Consultancy Services</h3>
+                    <p>IT Services and Software Development</p>
+                    <p><strong>Skills:</strong> Java, SQL, Problem Solving</p>
+                    <button type="button" onclick="applyForCompany('TCS')">
+                        Apply
+                    </button>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">INF</div>
+                    <h3>Infosys</h3>
+                    <p>IT Services and Consulting</p>
+                    <p><strong>Skills:</strong> Programming, DBMS, Aptitude</p>
+                    <button type="button" onclick="applyForCompany('Infosys')">
+                        Apply
+                    </button>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">WIP</div>
+                    <h3>Wipro</h3>
+                    <p>Technology and IT Services</p>
+                    <p><strong>Skills:</strong> Java, Coding, Communication</p>
+                    <button type="button" onclick="applyForCompany('Wipro')">
+                        Apply
+                    </button>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">ACC</div>
+                    <h3>Accenture</h3>
+                    <p>Consulting and Technology</p>
+                    <p><strong>Skills:</strong> Aptitude, Coding, Teamwork</p>
+                    <button type="button" onclick="applyForCompany('Accenture')">
+                        Apply
+                    </button>
+                </article>
+            </div>
+
+            <p id="companyMessage" class="message" aria-live="polite"></p>
+            <p class="muted">
+                Demonstration listings only. These are not confirmed vacancies.
+                Applications are saved in this browser for the demo.
+            </p>
+        </section>
+
+        <footer class="dashboard-footer">
+            © 2026 PlacePrep. Your future starts here.
+        </footer>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+    <script>
+        function applyForCompany(company) {
+            const name = localStorage.getItem("studentName");
+
+            if (!localStorage.getItem("studentId") && !name) {
+                alert("Please log in before applying.");
+                window.location.href = "index.html";
+                return;
+            }
+
+            const key = "placeprepApplications";
+            const applications = JSON.parse(localStorage.getItem(key) || "[]");
+
+            const alreadyApplied = applications.some(function (item) {
+                return item.company === company;
+            });
+
+            const message = document.getElementById("companyMessage");
+
+            if (alreadyApplied) {
+                message.textContent = "You have already applied to " + company + " in this browser.";
+                message.className = "message error";
+                return;
+            }
+
+            applications.push({
+                company: company,
+                status: "Applied",
+                date: new Date().toLocaleDateString()
+            });
+
+            localStorage.setItem(key, JSON.stringify(applications));
+
+            message.textContent = "Demo application saved for " + company + "!";
+            message.className = "message success";
+        }
+    </script>
+</body>
+</html>

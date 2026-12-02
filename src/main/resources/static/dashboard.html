@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlacePrep | Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <a href="dashboard.html" class="logo">Place<span>Prep</span></a>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="active">🏠 Dashboard</a>
+            <a href="companies.html">🏢 Companies</a>
+            <a href="applications.html">📄 My Applications</a>
+            <a href="preparation.html">📚 Interview Preparation</a>
+            <a href="resume.html">📝 Resume Tools</a>
+            <a href="profile.html">👤 My Profile</a>
+
+            <hr>
+
+            <a href="progress.html">📈 My Progress</a>
+            <a href="notifications.html">🔔 Notifications</a>
+            <a href="calendar.html">📅 Calendar</a>
+            <a href="recommendations.html">💡 Recommendations</a>
+            <a href="skills.html">🎯 Skills &amp; Progress</a>
+            <a href="faq.html">❓ Help / FAQ</a>
+        </nav>
+
+        <button type="button" id="logoutButton" class="logout-button">
+            Logout
+        </button>
+    </aside>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard-main">
+
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div>
+                <p class="eyebrow">STUDENT WORKSPACE</p>
+                <h1>Dashboard</h1>
+                <p class="muted">
+                    Your placement journey starts here.
+                </p>
+            </div>
+
+            <div class="student-welcome">
+                <span class="avatar" id="studentInitials">S</span>
+                <span id="welcomeName">Student</span>
+                <a href="notifications.html" title="View notifications">🔔</a>
+            </div>
+        </header>
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner">
+            <div>
+                <p class="eyebrow">YOUR FUTURE STARTS NOW</p>
+                <h2 id="welcomeHeading">Welcome to PlacePrep!</h2>
+                <p>
+                    Prepare for interviews, discover opportunities,
+                    improve your skills and take the next step
+                    towards your career.
+                </p>
+            </div>
+
+            <a href="companies.html" class="banner-link">
+                Explore opportunities →
+            </a>
+        </section>
+
+        <!-- Existing Features -->
+        <section class="dashboard-section">
+            <h2>Your Placement Workspace</h2>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon">01</div>
+                    <p>Placement Drives</p>
+                    <h3>Explore</h3>
+                    <a href="companies.html">View companies →</a>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">02</div>
+                    <p>My Applications</p>
+                    <h3>Track</h3>
+                    <a href="applications.html">View applications →</a>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">03</div>
+                    <p>Interview Preparation</p>
+                    <h3>Practice</h3>
+                    <a href="preparation.html">Start preparing →</a>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">04</div>
+                    <p>Resume Tools</p>
+                    <h3>Improve</h3>
+                    <a href="resume.html">Explore tools →</a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- New Features -->
+        <section class="dashboard-section">
+            <h2>Personal Development</h2>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon">05</div>
+                    <p>My Progress</p>
+                    <h3>Monitor</h3>
+                    <p>Track your preparation and placement activities.</p>
+                    <a href="progress.html">View my progress →</a>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">06</div>
+                    <p>Notifications</p>
+                    <h3>Stay Updated</h3>
+                    <p>Keep track of reminders and important updates.</p>
+                    <a href="notifications.html">View notifications →</a>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">07</div>
+                    <p>Calendar</p>
+                    <h3>Plan Ahead</h3>
+                    <p>Organize your study sessions and placement events.</p>
+                    <a href="calendar.html">Open calendar →</a>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">08</div>
+                    <p>Recommendations</p>
+                    <h3>Discover</h3>
+                    <p>Explore useful topics for placement preparation.</p>
+                    <a href="recommendations.html">Get recommendations →</a>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">09</div>
+                    <p>Skills &amp; Progress</p>
+                    <h3>Build Skills</h3>
+                    <p>Monitor your learning and improve your abilities.</p>
+                    <a href="skills.html">Manage my skills →</a>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">10</div>
+                    <p>Help / FAQ</p>
+                    <h3>Get Help</h3>
+                    <p>Find answers to frequently asked questions.</p>
+                    <a href="faq.html">Visit Help Center →</a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Student Profile Summary -->
+        <section class="dashboard-section profile-summary">
+            <div>
+                <h2>Your Profile</h2>
+                <p class="muted">
+                    Keep your student details up to date.
+                </p>
+            </div>
+
+            <div class="profile-details">
+                <p>
+                    <strong>Name:</strong>
+                    <span id="profileName">Student</span>
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    <span id="profileEmail">-</span>
+                </p>
+
+                <p>
+                    <strong>Department:</strong>
+                    <span id="profileDepartment">-</span>
+                </p>
+            </div>
+
+            <a href="profile.html">View my profile →</a>
+        </section>
+
+        <!-- Quick Links -->
+        <section class="dashboard-section">
+            <h2>Quick Actions</h2>
+
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <p>Prepare for interviews</p>
+                    <a href="preparation.html">Start learning →</a>
+                </article>
+
+                <article class="stat-card">
+                    <p>Update your resume</p>
+                    <a href="resume.html">Build resume →</a>
+                </article>
+
+                <article class="stat-card">
+                    <p>Plan your schedule</p>
+                    <a href="calendar.html">Plan activities →</a>
+                </article>
+
+                <article class="stat-card">
+                    <p>Improve your skills</p>
+                    <a href="skills.html">Track skills →</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            © 2026 PlacePrep. Your future starts here.
+        </footer>
+
+    </main>
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>

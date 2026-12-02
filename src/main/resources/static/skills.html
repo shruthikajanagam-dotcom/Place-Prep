@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Skills & Progress | PlacePrep</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="dashboard-main">
+    <h1>🎯 Skills & Progress</h1>
+    <p>Build your skills and monitor your learning journey.</p>
+    <p><a href="dashboard.html">← Back to Dashboard</a></p>
+
+    <section class="stat-card">
+        <h2>Add a Skill</h2>
+
+        <form id="skillForm">
+            <label for="skillName">Skill name</label><br>
+            <input id="skillName" required maxlength="60"
+                   placeholder="Example: Java"><br><br>
+
+            <label for="skillProgress">Current progress (%)</label><br>
+            <input id="skillProgress" type="number"
+                   min="0" max="100" value="0" required><br><br>
+
+            <button type="submit">Add Skill</button>
+        </form>
+    </section>
+
+    <section class="stat-card">
+        <h2>My Skills</h2>
+        <div id="skillList"></div>
+        <h3 id="overallProgress">Overall progress: 0%</h3>
+    </section>
+</main>
+
+<script>
+const skillForm = document.getElementById("skillForm");
+const skillList = document.getElementById("skillList");
+
+function getSkills() {
+    return JSON.parse(localStorage.getItem("placeprepSkills") || "[]");
+}
+
+function saveSkills(skills) {
+    localStorage.setItem("placeprepSkills", JSON.stringify(skills));
+}
+
+function renderSkills() {
+    const skills = getSkills();
+    skillList.replaceChildren();
+
+    if (skills.length === 0) {
+        skillList.textContent = "No skills added yet. Add your first skill above.";
+    }
+
+    skills.forEach(skill => {
+        const card = document.createElement("div");
+        card.className = "stat-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = skill.name;
+
+        const percent = document.createElement("p");
+        percent.textContent = skill.progress + "% completed";
+
+        const bar = document.createElement("progress");
+        bar.max = 100;
+        bar.value = skill.progress;
+        bar.style.width = "100%";
+
+        const slider = document.createElement("input");
+        slider.type = "range";
+        slider.min = 0;
+        slider.max = 100;
+        slider.value = skill.progress;
+        slider.setAttribute("aria-label", skill.name + " progress");
+
+        slider.addEventListener("input", () => {
+            percent.textContent = slider.value + "% completed";
+            bar.value = Number(slider.value);
+            skill.progress = Number(slider.value);
+            saveSkills(skills);
+            updateOverall(skills);
+        });
+
+        const remove = document.createElement("button");
+        remove.textContent = "Remove Skill";
+        remove.onclick = () => {
+            saveSkills(getSkills().filter(item => item.id !== skill.id));
+            renderSkills();
+        };
+
+        card.append(heading, percent, bar, slider, remove);
+        skillList.appendChild(card);
+    });
+
+    updateOverall(skills);
+}
+
+function updateOverall(skills) {
+    const average = skills.length
+        ? Math.round(skills.reduce((sum, item) => sum + item.progress, 0) / skills.length)
+        : 0;
+
+    document.getElementById("overallProgress").textContent =
+        "Overall progress: " + average + "%";
+}
+
+skillForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const name = document.getElementById("skillName").value.trim();
+    const progress = Number(document.getElementById("skillProgress").value);
+
+    if (!name || progress < 0 || progress > 100) return;
+
+    const skills = getSkills();
+
+    if (skills.some(skill => skill.name.toLowerCase() === name.toLowerCase())) {
+        alert("This skill already exists. Update its progress instead.");
+        return;
+    }
+
+    skills.push({
+        id: Date.now().toString(),
+        name,
+        progress
+    });
+
+    saveSkills(skills);
+    skillForm.reset();
+    document.getElementById("skillProgress").value = 0;
+    renderSkills();
+});
+
+renderSkills();
+</script>
+</body>
+</html>

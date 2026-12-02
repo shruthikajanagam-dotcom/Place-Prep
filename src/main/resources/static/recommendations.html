@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Recommendations | PlacePrep</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="dashboard-main">
+    <h1>💡 Recommendations</h1>
+    <p>Find topics to help you prepare for placements.</p>
+    <p><a href="dashboard.html">← Back to Dashboard</a></p>
+
+    <section class="stat-card">
+        <h2>Choose Your Interest</h2>
+
+        <label for="interest">I want to improve in:</label><br>
+        <select id="interest">
+            <option value="java">Java Programming</option>
+            <option value="web">Web Development</option>
+            <option value="data">Data Science</option>
+            <option value="aptitude">Aptitude</option>
+            <option value="interview">Interview Skills</option>
+        </select>
+
+        <button id="recommendButton" type="button">
+            Show Recommendations
+        </button>
+    </section>
+
+    <section class="stat-card">
+        <h2>Suggested Learning Plan</h2>
+        <div id="recommendationList" aria-live="polite"></div>
+    </section>
+</main>
+
+<script>
+const suggestions = {
+    java: [
+        "Learn variables, data types and operators",
+        "Practice loops and arrays",
+        "Understand OOP concepts",
+        "Solve beginner Java coding problems"
+    ],
+    web: [
+        "Revise HTML structure and forms",
+        "Practice CSS layouts and responsive design",
+        "Learn JavaScript DOM manipulation",
+        "Build a small interactive website"
+    ],
+    data: [
+        "Learn Python fundamentals",
+        "Practice SQL queries",
+        "Explore NumPy and Pandas",
+        "Study basic statistics and data visualization"
+    ],
+    aptitude: [
+        "Practice percentages and ratios",
+        "Study time, speed and distance",
+        "Solve number series problems",
+        "Practice logical reasoning"
+    ],
+    interview: [
+        "Prepare a self-introduction",
+        "Practice explaining your projects",
+        "Revise common technical questions",
+        "Practice mock interviews"
+    ]
+};
+
+function showRecommendations() {
+    const selected = document.getElementById("interest").value;
+    const container = document.getElementById("recommendationList");
+    container.replaceChildren();
+
+    const items = suggestions[selected];
+
+    items.forEach((item, index) => {
+        const label = document.createElement("label");
+        label.style.display = "block";
+        label.style.margin = "12px 0";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = Boolean(
+            JSON.parse(localStorage.getItem("placeprepRecommendations") || "{}")
+                [selected]?.[index]
+        );
+
+        checkbox.addEventListener("change", () => {
+            const saved = JSON.parse(
+                localStorage.getItem("placeprepRecommendations") || "{}"
+            );
+            if (!saved[selected]) saved[selected] = [];
+            saved[selected][index] = checkbox.checked;
+            localStorage.setItem("placeprepRecommendations", JSON.stringify(saved));
+        });
+
+        label.append(checkbox, document.createTextNode(" " + item));
+        container.appendChild(label);
+    });
+}
+
+document.getElementById("recommendButton")
+    .addEventListener("click", showRecommendations);
+
+document.getElementById("interest")
+    .addEventListener("change", showRecommendations);
+
+showRecommendations();
+</script>
+</body>
+</html>

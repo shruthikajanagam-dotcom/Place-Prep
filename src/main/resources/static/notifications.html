@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Notifications | PlacePrep</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="dashboard-main">
+    <h1>🔔 Notifications</h1>
+    <p>Keep track of your placement reminders.</p>
+    <p><a href="dashboard.html">← Back to Dashboard</a></p>
+
+    <section class="stat-card">
+        <h2>Add a Reminder</h2>
+        <form id="notificationForm">
+            <label for="notice">Reminder message</label><br>
+            <input id="notice" required maxlength="200"
+                   placeholder="Example: Practice Java today"><br><br>
+
+            <label for="noticeDate">Date</label><br>
+            <input id="noticeDate" type="date" required><br><br>
+
+            <button type="submit">Add Reminder</button>
+        </form>
+    </section>
+
+    <section class="stat-card">
+        <h2>My Reminders</h2>
+        <div id="noticeList"></div>
+    </section>
+</main>
+
+<script>
+const form = document.getElementById("notificationForm");
+const list = document.getElementById("noticeList");
+
+function getNotices() {
+    return JSON.parse(localStorage.getItem("placeprepNotices") || "[]");
+}
+
+function renderNotices() {
+    const notices = getNotices();
+    list.replaceChildren();
+
+    if (!notices.length) {
+        list.textContent = "No reminders yet. Add your first reminder above.";
+        return;
+    }
+
+    notices.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "stat-card";
+
+        const title = document.createElement("h3");
+        title.textContent = item.message;
+
+        const date = document.createElement("p");
+        date.textContent = "Date: " + item.date;
+
+        const status = document.createElement("p");
+        status.textContent = item.read ? "Read" : "Unread";
+
+        const readButton = document.createElement("button");
+        readButton.textContent = item.read ? "Mark unread" : "Mark as read";
+        readButton.onclick = () => {
+            const current = getNotices();
+            current[index].read = !current[index].read;
+            localStorage.setItem("placeprepNotices", JSON.stringify(current));
+            renderNotices();
+        };
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.onclick = () => {
+            const current = getNotices();
+            current.splice(index, 1);
+            localStorage.setItem("placeprepNotices", JSON.stringify(current));
+            renderNotices();
+        };
+
+        card.append(title, date, status, readButton, deleteButton);
+        list.appendChild(card);
+    });
+}
+
+form.addEventListener("submit", event => {
+    event.preventDefault();
+    const notices = getNotices();
+    notices.push({
+        message: document.getElementById("notice").value.trim(),
+        date: document.getElementById("noticeDate").value,
+        read: false
+    });
+
+    localStorage.setItem("placeprepNotices", JSON.stringify(notices));
+    form.reset();
+    renderNotices();
+});
+
+renderNotices();
+</script>
+</body>
+</html>

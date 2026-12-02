@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Progress | PlacePrep</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="dashboard-main">
+    <h1>📈 My Progress</h1>
+    <p>Track your placement preparation journey.</p>
+    <p><a href="dashboard.html">← Back to Dashboard</a></p>
+
+    <section class="stat-card">
+        <h2>Preparation Tasks</h2>
+        <p id="progressCount">0 of 4 tasks completed</p>
+        <progress id="progressBar" value="0" max="4"></progress>
+        <p id="progressPercent">0% completed</p>
+
+        <label><input type="checkbox" class="task"> Complete Java basics</label><br>
+        <label><input type="checkbox" class="task"> Practice DBMS questions</label><br>
+        <label><input type="checkbox" class="task"> Practice aptitude</label><br>
+        <label><input type="checkbox" class="task"> Update resume</label>
+    </section>
+
+    <section class="stat-card">
+        <h2>My Applications</h2>
+        <p id="applicationCount">Applications submitted: 0</p>
+        <a href="applications.html">View my applications →</a>
+    </section>
+</main>
+
+<script>
+const tasks = [...document.querySelectorAll(".task")];
+const savedTasks = JSON.parse(localStorage.getItem("placeprepTasks") || "[]");
+
+tasks.forEach((task, index) => {
+    task.checked = savedTasks[index] || false;
+    task.addEventListener("change", updateProgress);
+});
+
+function updateProgress() {
+    const values = tasks.map(task => task.checked);
+    localStorage.setItem("placeprepTasks", JSON.stringify(values));
+
+    const completed = values.filter(Boolean).length;
+    document.getElementById("progressCount").textContent =
+        `${completed} of ${tasks.length} tasks completed`;
+    document.getElementById("progressBar").value = completed;
+    document.getElementById("progressPercent").textContent =
+        Math.round(completed / tasks.length * 100) + "% completed";
+}
+
+function updateApplications() {
+    const applications = JSON.parse(
+        localStorage.getItem("placeprepApplications") || "[]"
+    );
+    document.getElementById("applicationCount").textContent =
+        "Applications submitted: " + applications.length;
+}
+
+updateProgress();
+updateApplications();
+</script>
+</body>
+</html>

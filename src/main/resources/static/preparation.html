@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlacePrep | Interview Preparation</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-page">
+
+    <aside class="sidebar">
+        <a href="dashboard.html" class="logo">Place<span>Prep</span></a>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="companies.html">Companies</a>
+            <a href="applications.html">My Applications</a>
+            <a href="preparation.html" class="active">Interview Preparation</a>
+            <a href="resume.html">Resume Tools</a>
+            <a href="profile.html">My Profile</a>
+        </nav>
+        <button type="button" id="logoutButton" class="logout-button">Logout</button>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-header">
+            <div>
+                <p class="eyebrow">BUILD YOUR CONFIDENCE</p>
+                <h1>Interview Preparation</h1>
+                <p class="muted">Practise technical skills and common interview questions.</p>
+            </div>
+        </header>
+
+        <section class="dashboard-section">
+            <h2>Preparation Topics</h2>
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-icon">01</div>
+                    <h3>Java Programming</h3>
+                    <p>Practise variables, loops, OOP, inheritance and interfaces.</p>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon">02</div>
+                    <h3>Database Management</h3>
+                    <p>Revise SQL queries, joins, keys and normalization.</p>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon">03</div>
+                    <h3>Data Structures</h3>
+                    <p>Study arrays, linked lists, stacks, queues and sorting.</p>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon">04</div>
+                    <h3>Aptitude</h3>
+                    <p>Practise percentages, ratios, logical reasoning and puzzles.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Quick Practice Quiz</h2>
+            <article class="stat-card">
+                <p><strong>Question 1:</strong> Which Java keyword is used to inherit a class?</p>
+                <div>
+                    <label><input type="radio" name="answer" value="implements"> implements</label>
+                </div>
+                <div>
+                    <label><input type="radio" name="answer" value="extends"> extends</label>
+                </div>
+                <div>
+                    <label><input type="radio" name="answer" value="import"> import</label>
+                </div>
+                <button type="button" id="checkAnswer">Check Answer</button>
+                <p id="quizMessage" class="message" aria-live="polite"></p>
+            </article>
+        </section>
+
+        <footer class="dashboard-footer">© 2026 PlacePrep. Your future starts here.</footer>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+    <script>
+        document.getElementById("checkAnswer").addEventListener("click", function () {
+            const selected = document.querySelector('input[name="answer"]:checked');
+            const message = document.getElementById("quizMessage");
+
+            if (!selected) {
+                message.textContent = "Please select an answer.";
+                message.className = "message error";
+                return;
+            }
+
+            if (selected.value === "extends") {
+                message.textContent = "Correct! The extends keyword inherits a class.";
+                message.className = "message success";
+            } else {
+                message.textContent = "Not quite. Try again: the answer is extends.";
+                message.className = "message error";
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,917 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlacePrep | Professional Resume Builder</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .resume-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .resume-editor {
+            min-width: 0;
+        }
+
+        .resume-editor .stat-card {
+            padding: 22px;
+        }
+
+        .resume-editor label {
+            display: block;
+            margin: 14px 0 6px;
+            font-weight: 600;
+        }
+
+        .resume-editor input,
+        .resume-editor textarea {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .resume-section-title {
+            margin-top: 25px;
+            padding-bottom: 9px;
+            border-bottom: 1px solid var(--border, #303b63);
+        }
+
+        .resume-entry {
+            padding: 15px;
+            margin: 14px 0;
+            border: 1px solid var(--border, #303b63);
+            border-radius: 10px;
+        }
+
+        .resume-entry-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .resume-entry-heading strong {
+            color: var(--accent, #818cf8);
+        }
+
+        .resume-entry .remove-entry {
+            background: #713448;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 7px 10px;
+            cursor: pointer;
+        }
+
+        .resume-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .resume-preview-panel {
+            min-width: 0;
+            position: sticky;
+            top: 15px;
+        }
+
+        .resume-paper {
+            background: #ffffff;
+            color: #202124;
+            padding: 34px;
+            border-radius: 5px;
+            box-shadow: 0 8px 28px rgba(0,0,0,.25);
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 10pt;
+            line-height: 1.45;
+            overflow-wrap: anywhere;
+        }
+
+        .resume-paper h1 {
+            margin: 0 0 5px;
+            color: #172554;
+            text-align: center;
+            font-size: 24pt;
+        }
+
+        .resume-paper .resume-headline {
+            text-align: center;
+            margin: 4px 0;
+            font-weight: 600;
+        }
+
+        .resume-paper .resume-contact {
+            text-align: center;
+            margin: 8px 0 16px;
+            font-size: 9pt;
+        }
+
+        .resume-paper h2 {
+            color: #172554;
+            font-size: 11pt;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            border-bottom: 1px solid #64748b;
+            padding-bottom: 4px;
+            margin: 16px 0 8px;
+            break-after: avoid;
+        }
+
+        .resume-paper p {
+            margin: 4px 0;
+        }
+
+        .resume-paper ul {
+            margin: 5px 0 8px;
+            padding-left: 19px;
+        }
+
+        .resume-paper li {
+            margin-bottom: 3px;
+        }
+
+        .resume-paper a {
+            color: #174c83;
+            overflow-wrap: anywhere;
+        }
+
+        .resume-paper .resume-item {
+            margin-bottom: 11px;
+            break-inside: avoid;
+        }
+
+        .resume-paper .resume-item-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .resume-paper .resume-subtitle {
+            color: #444;
+            font-size: 9.5pt;
+        }
+
+        .resume-hint {
+            color: var(--muted, #aeb8d8);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 1100px) {
+            .resume-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .resume-preview-panel {
+                position: static;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .resume-paper {
+                padding: 22px;
+            }
+
+            .resume-paper h1 {
+                font-size: 20pt;
+            }
+        }
+
+        @page {
+            size: A4;
+            margin: 12mm;
+        }
+
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+
+            .sidebar,
+            .dashboard-header,
+            .resume-editor,
+            .dashboard-footer,
+            .resume-preview-heading,
+            .no-print {
+                display: none !important;
+            }
+
+            .dashboard-main {
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+            }
+
+            .resume-layout {
+                display: block !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .resume-preview-panel {
+                position: static !important;
+            }
+
+            .resume-paper {
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                font-size: 9.5pt;
+                line-height: 1.32;
+            }
+
+            .resume-paper h1 {
+                font-size: 21pt;
+            }
+
+            .resume-paper h2 {
+                margin-top: 11px;
+            }
+
+            a {
+                text-decoration: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-page">
+
+    <aside class="sidebar">
+        <a href="dashboard.html" class="logo">Place<span>Prep</span></a>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="companies.html">Companies</a>
+            <a href="applications.html">My Applications</a>
+            <a href="preparation.html">Interview Preparation</a>
+            <a href="resume.html" class="active">Resume Tools</a>
+            <a href="profile.html">My Profile</a>
+            <a href="progress.html">My Progress</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="calendar.html">Calendar</a>
+            <a href="recommendations.html">Recommendations</a>
+            <a href="skills.html">Skills &amp; Progress</a>
+            <a href="faq.html">Help / FAQ</a>
+        </nav>
+
+        <button type="button" id="logoutButton" class="logout-button">
+            Logout
+        </button>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="eyebrow">SHOWCASE YOUR POTENTIAL</p>
+                <h1>Professional Resume Builder</h1>
+                <p class="muted">
+                    Build a recruiter-friendly resume for internships and placements.
+                </p>
+            </div>
+        </header>
+
+        <section class="dashboard-section resume-layout">
+
+            <div class="resume-editor">
+                <div class="stat-card">
+                    <h2>Build Your Resume</h2>
+                    <p class="resume-hint">
+                        Complete the sections that apply to you. Your resume
+                        preview updates automatically. Use real information only.
+                    </p>
+
+                    <form id="resumeForm" onsubmit="return false;">
+
+                        <h3 class="resume-section-title">1. Personal Information</h3>
+
+                        <label for="resumeName">Full Name *</label>
+                        <input id="resumeName" required placeholder="Your full name">
+
+                        <label for="resumeHeadline">Professional Headline</label>
+                        <input id="resumeHeadline"
+                               placeholder="Computer Science Student | Aspiring Data Analyst">
+
+                        <label for="resumeEmail">Email Address *</label>
+                        <input id="resumeEmail" type="email" required
+                               placeholder="you@example.com">
+
+                        <label for="resumePhone">Phone Number</label>
+                        <input id="resumePhone" type="tel" placeholder="+91 ...">
+
+                        <label for="resumeLocation">City, State</label>
+                        <input id="resumeLocation" placeholder="Hyderabad, Telangana">
+
+                        <label for="resumeLinkedIn">LinkedIn URL</label>
+                        <input id="resumeLinkedIn" type="url"
+                               placeholder="https://linkedin.com/in/your-profile">
+
+                        <label for="resumeGitHub">GitHub / Portfolio URL</label>
+                        <input id="resumeGitHub" type="url"
+                               placeholder="https://github.com/your-username">
+
+                        <h3 class="resume-section-title">2. Career Objective</h3>
+
+                        <label for="resumeSummary">Professional Summary / Objective</label>
+                        <textarea id="resumeSummary" rows="4"
+                            placeholder="Mention your degree, relevant skills, interests, and the opportunity you are seeking."></textarea>
+
+                        <h3 class="resume-section-title">3. Education</h3>
+                        <div id="educationList"></div>
+                        <button type="button" class="secondary"
+                                onclick="addEducation()">+ Add Education</button>
+
+                        <h3 class="resume-section-title">4. Technical Skills</h3>
+
+                        <label for="resumeLanguages">Programming Languages</label>
+                        <textarea id="resumeLanguages" rows="2"
+                            placeholder="Java, Python, JavaScript"></textarea>
+
+                        <label for="resumeTechnologies">Frameworks and Technologies</label>
+                        <textarea id="resumeTechnologies" rows="2"
+                            placeholder="HTML, CSS, Spring Boot"></textarea>
+
+                        <label for="resumeTools">Databases and Developer Tools</label>
+                        <textarea id="resumeTools" rows="2"
+                            placeholder="MySQL, Git, GitHub, VS Code"></textarea>
+
+                        <label for="resumeSoftSkills">Professional Skills</label>
+                        <textarea id="resumeSoftSkills" rows="2"
+                            placeholder="Problem-solving, communication, teamwork"></textarea>
+
+                        <h3 class="resume-section-title">5. Academic / Personal Projects</h3>
+                        <div id="projectList"></div>
+                        <button type="button" class="secondary"
+                                onclick="addProject()">+ Add Project</button>
+
+                        <h3 class="resume-section-title">6. Internship / Experience</h3>
+                        <div id="experienceList"></div>
+                        <button type="button" class="secondary"
+                                onclick="addExperience()">+ Add Experience</button>
+
+                        <h3 class="resume-section-title">7. Certifications</h3>
+                        <div id="certificationList"></div>
+                        <button type="button" class="secondary"
+                                onclick="addCertification()">+ Add Certification</button>
+
+                        <h3 class="resume-section-title">8. Achievements and Activities</h3>
+                        <label for="resumeAchievements">Achievements, Hackathons, Leadership or Volunteering</label>
+                        <textarea id="resumeAchievements" rows="3"
+                            placeholder="Enter genuine achievements, one per line."></textarea>
+
+                        <h3 class="resume-section-title">9. Relevant Coursework</h3>
+                        <label for="resumeCoursework">Relevant Subjects</label>
+                        <textarea id="resumeCoursework" rows="2"
+                            placeholder="Data Structures, DBMS, Statistics, Operating Systems"></textarea>
+
+                        <div class="resume-actions">
+                            <button type="button" id="saveResume">Save Resume</button>
+                            <button type="button" id="printResume">Print / Save PDF</button>
+                            <button type="button" class="secondary" id="clearResume">
+                                Clear Form
+                            </button>
+                        </div>
+
+                        <p id="resumeMessage" class="message" aria-live="polite"></p>
+
+                    </form>
+                </div>
+            </div>
+
+            <div class="resume-preview-panel">
+                <div class="resume-preview-heading">
+                    <h2>Live Resume Preview</h2>
+                    <p class="resume-hint">Preview of your printable resume</p>
+                </div>
+
+                <article id="resumePreview" class="resume-paper">
+                    <h1>Your Name</h1>
+                    <p class="resume-headline">Student | Aspiring Professional</p>
+                    <div class="resume-contact">Email | Phone | Location</div>
+                    <h2>Professional Summary</h2>
+                    <p>Your summary will appear here.</p>
+                    <h2>Education</h2>
+                    <p>Add your education details using the form.</p>
+                    <h2>Technical Skills</h2>
+                    <p>Add your skills using the form.</p>
+                </article>
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            © 2026 PlacePrep. Your future starts here.
+        </footer>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+
+    <script>
+        const simpleFields = [
+            "resumeName",
+            "resumeHeadline",
+            "resumeEmail",
+            "resumePhone",
+            "resumeLocation",
+            "resumeLinkedIn",
+            "resumeGitHub",
+            "resumeSummary",
+            "resumeLanguages",
+            "resumeTechnologies",
+            "resumeTools",
+            "resumeSoftSkills",
+            "resumeAchievements",
+            "resumeCoursework"
+        ];
+
+        const entryDefinitions = {
+            education: {
+                container: "educationList",
+                fields: [
+                    ["degree", "Degree / Qualification", "B.Tech in Computer Science"],
+                    ["college", "College / University", "College name"],
+                    ["period", "Study Period / Graduation Year", "2026 - 2030"],
+                    ["grade", "CGPA / Percentage (optional)", "8.5 CGPA"]
+                ]
+            },
+            project: {
+                container: "projectList",
+                fields: [
+                    ["name", "Project Name", "PlacePrep - Placement Preparation Platform"],
+                    ["tech", "Technologies Used", "Java, Spring Boot, MySQL, HTML, CSS"],
+                    ["link", "Project URL (optional)", "https://github.com/your-project"],
+                    ["description", "Description and Contributions",
+                        "Describe what you built, your contribution, and the result."]
+                ]
+            },
+            experience: {
+                container: "experienceList",
+                fields: [
+                    ["role", "Role / Position", "Intern / Trainee"],
+                    ["organization", "Company / Organization", "Organization name"],
+                    ["period", "Duration", "Jun 2026 - Aug 2026"],
+                    ["description", "Responsibilities and Results",
+                        "Describe your real responsibilities and accomplishments."]
+                ]
+            },
+            certification: {
+                container: "certificationList",
+                fields: [
+                    ["name", "Certification Name", "Certification or course title"],
+                    ["issuer", "Issuing Organization", "Organization name"],
+                    ["date", "Completion Date / Year", "2026"],
+                    ["link", "Credential URL (optional)", "https://..."]
+                ]
+            }
+        };
+
+        const entryCounts = {
+            education: 0,
+            project: 0,
+            experience: 0,
+            certification: 0
+        };
+
+        let loadingData = false;
+        let saveTimer;
+
+        function makeElement(tag, className, text) {
+            const element = document.createElement(tag);
+            if (className) element.className = className;
+            if (text !== undefined) element.textContent = text;
+            return element;
+        }
+
+        function addEntry(type, values = {}) {
+            const definition = entryDefinitions[type];
+            const index = entryCounts[type]++;
+            const card = makeElement("div", "resume-entry");
+            card.dataset.entryType = type;
+
+            const heading = makeElement("div", "resume-entry-heading");
+            heading.appendChild(makeElement(
+                "strong", "", type.charAt(0).toUpperCase() + type.slice(1) +
+                " " + (index + 1)
+            ));
+
+            const removeButton = makeElement("button", "remove-entry", "Remove");
+            removeButton.type = "button";
+            removeButton.addEventListener("click", () => {
+                card.remove();
+                updatePreview();
+                saveQuietly();
+            });
+
+            heading.appendChild(removeButton);
+            card.appendChild(heading);
+
+            definition.fields.forEach(([key, labelText, placeholder]) => {
+                const label = makeElement("label", "", labelText);
+                const isDescription = key === "description";
+                const input = makeElement(isDescription ? "textarea" : "input");
+
+                input.dataset.field = key;
+                input.value = values[key] || "";
+                input.placeholder = placeholder;
+
+                if (key === "link") input.type = "url";
+
+                input.id = type + "_" + index + "_" + key;
+                label.htmlFor = input.id;
+
+                input.addEventListener("input", () => {
+                    updatePreview();
+                    saveQuietly();
+                });
+
+                card.appendChild(label);
+                card.appendChild(input);
+            });
+
+            document.getElementById(definition.container).appendChild(card);
+        }
+
+        function addEducation(values) {
+            addEntry("education", values);
+        }
+
+        function addProject(values) {
+            addEntry("project", values);
+        }
+
+        function addExperience(values) {
+            addEntry("experience", values);
+        }
+
+        function addCertification(values) {
+            addEntry("certification", values);
+        }
+
+        function getValue(id) {
+            return document.getElementById(id).value.trim();
+        }
+
+        function getEntries(type) {
+            const container = document.getElementById(entryDefinitions[type].container);
+
+            return [...container.querySelectorAll(".resume-entry")].map(card => {
+                const item = {};
+                card.querySelectorAll("[data-field]").forEach(input => {
+                    item[input.dataset.field] = input.value.trim();
+                });
+                return item;
+            });
+        }
+
+        function collectResumeData() {
+            const data = {};
+            simpleFields.forEach(id => {
+                data[id] = getValue(id);
+            });
+
+            Object.keys(entryDefinitions).forEach(type => {
+                data[type] = getEntries(type);
+            });
+
+            return data;
+        }
+
+        function safeUrl(value) {
+            try {
+                const url = new URL(value);
+                return ["https:", "http:"].includes(url.protocol) ? url.href : "";
+            } catch {
+                return "";
+            }
+        }
+
+        function addLink(parent, rawUrl, label) {
+            const url = safeUrl(rawUrl);
+            if (!url) return;
+
+            if (parent.childNodes.length > 0) {
+                parent.appendChild(document.createTextNode(" | "));
+            }
+
+            const link = makeElement("a", "", label);
+            link.href = url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            parent.appendChild(link);
+        }
+
+        function addSection(parent, title, text) {
+            if (!text) return;
+
+            parent.appendChild(makeElement("h2", "", title));
+            parent.appendChild(makeElement("p", "", text));
+        }
+
+        function addBulletSection(parent, title, rawText) {
+            const items = rawText.split(/\n/).map(s => s.trim()).filter(Boolean);
+            if (!items.length) return;
+
+            parent.appendChild(makeElement("h2", "", title));
+            const list = makeElement("ul");
+
+            items.forEach(item => {
+                list.appendChild(makeElement("li", "", item.replace(/^[•*-]\s*/, "")));
+            });
+
+            parent.appendChild(list);
+        }
+
+        function addEntryTop(parent, title, date) {
+            const top = makeElement("div", "resume-item-top");
+            top.appendChild(makeElement("strong", "", title));
+
+            if (date) {
+                top.appendChild(makeElement("span", "", date));
+            }
+
+            parent.appendChild(top);
+        }
+
+        function addDescription(parent, rawText) {
+            const items = rawText.split(/\n/).map(s => s.trim()).filter(Boolean);
+            if (!items.length) return;
+
+            const list = makeElement("ul");
+            items.forEach(item => {
+                list.appendChild(makeElement("li", "", item.replace(/^[•*-]\s*/, "")));
+            });
+            parent.appendChild(list);
+        }
+
+        function updatePreview() {
+            const preview = document.getElementById("resumePreview");
+            preview.replaceChildren();
+
+            preview.appendChild(makeElement(
+                "h1", "", getValue("resumeName") || "Your Name"
+            ));
+
+            preview.appendChild(makeElement(
+                "p", "resume-headline",
+                getValue("resumeHeadline") || "Student | Aspiring Professional"
+            ));
+
+            const contact = makeElement("div", "resume-contact");
+            const contactItems = [
+                getValue("resumeEmail"),
+                getValue("resumePhone"),
+                getValue("resumeLocation")
+            ].filter(Boolean);
+
+            contact.appendChild(document.createTextNode(contactItems.join(" | ")));
+            addLink(contact, getValue("resumeLinkedIn"), "LinkedIn");
+            addLink(contact, getValue("resumeGitHub"), "GitHub / Portfolio");
+            preview.appendChild(contact);
+
+            addSection(preview, "Professional Summary", getValue("resumeSummary"));
+
+            const education = getEntries("education").filter(
+                e => e.degree || e.college
+            );
+
+            if (education.length) {
+                preview.appendChild(makeElement("h2", "", "Education"));
+
+                education.forEach(e => {
+                    const item = makeElement("div", "resume-item");
+                    addEntryTop(item, e.degree, e.period);
+
+                    if (e.college) {
+                        item.appendChild(makeElement("p", "resume-subtitle", e.college));
+                    }
+
+                    if (e.grade) {
+                        item.appendChild(makeElement("p", "", e.grade));
+                    }
+
+                    preview.appendChild(item);
+                });
+            }
+
+            addBulletSection(preview, "Programming Languages", getValue("resumeLanguages"));
+            addBulletSection(preview, "Frameworks and Technologies", getValue("resumeTechnologies"));
+            addBulletSection(preview, "Databases and Tools", getValue("resumeTools"));
+            addBulletSection(preview, "Professional Skills", getValue("resumeSoftSkills"));
+
+            const projects = getEntries("project").filter(
+                e => e.name || e.description || e.tech
+            );
+
+            if (projects.length) {
+                preview.appendChild(makeElement("h2", "", "Projects"));
+
+                projects.forEach(e => {
+                    const item = makeElement("div", "resume-item");
+                    addEntryTop(item, e.name, "");
+
+                    if (e.tech) {
+                        item.appendChild(makeElement(
+                            "p", "resume-subtitle", "Technologies: " + e.tech
+                        ));
+                    }
+
+                    addDescription(item, e.description);
+
+                    if (safeUrl(e.link)) {
+                        const p = makeElement("p");
+                        addLink(p, e.link, "Project Link");
+                        item.appendChild(p);
+                    }
+
+                    preview.appendChild(item);
+                });
+            }
+
+            const experiences = getEntries("experience").filter(
+                e => e.role || e.organization || e.description
+            );
+
+            if (experiences.length) {
+                preview.appendChild(makeElement("h2", "", "Internship / Experience"));
+
+                experiences.forEach(e => {
+                    const item = makeElement("div", "resume-item");
+                    addEntryTop(
+                        item,
+                        [e.role, e.organization].filter(Boolean).join(" — "),
+                        e.period
+                    );
+                    addDescription(item, e.description);
+                    preview.appendChild(item);
+                });
+            }
+
+            const certifications = getEntries("certification").filter(
+                e => e.name || e.issuer
+            );
+
+            if (certifications.length) {
+                preview.appendChild(makeElement("h2", "", "Certifications"));
+
+                certifications.forEach(e => {
+                    const item = makeElement("p");
+                    item.appendChild(makeElement("strong", "", e.name));
+
+                    const detail = [e.issuer, e.date].filter(Boolean).join(" | ");
+                    if (detail) {
+                        item.appendChild(document.createTextNode(" — " + detail));
+                    }
+
+                    if (safeUrl(e.link)) {
+                        addLink(item, e.link, "Credential");
+                    }
+
+                    preview.appendChild(item);
+                });
+            }
+
+            addBulletSection(
+                preview, "Achievements and Activities", getValue("resumeAchievements")
+            );
+
+            addBulletSection(
+                preview, "Relevant Coursework", getValue("resumeCoursework")
+            );
+        }
+
+        function saveQuietly() {
+            if (loadingData) return;
+
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(() => {
+                try {
+                    localStorage.setItem(
+                        "placeprepResume",
+                        JSON.stringify(collectResumeData())
+                    );
+                    document.getElementById("resumeMessage").textContent =
+                        "Your changes are saved in this browser.";
+                } catch {
+                    document.getElementById("resumeMessage").textContent =
+                        "Unable to save. Check your browser storage settings.";
+                }
+            }, 250);
+        }
+
+        function saveResume() {
+            clearTimeout(saveTimer);
+
+            try {
+                localStorage.setItem(
+                    "placeprepResume",
+                    JSON.stringify(collectResumeData())
+                );
+                document.getElementById("resumeMessage").textContent =
+                    "Resume saved successfully!";
+            } catch {
+                document.getElementById("resumeMessage").textContent =
+                    "Unable to save your resume.";
+            }
+        }
+
+        function loadResume() {
+            let data = null;
+
+            try {
+                data = JSON.parse(localStorage.getItem("placeprepResume") || "null");
+            } catch {
+                data = null;
+            }
+
+            if (data) {
+                loadingData = true;
+
+                simpleFields.forEach(id => {
+                    if (data[id] !== undefined) {
+                        document.getElementById(id).value = data[id];
+                    }
+                });
+
+                Object.keys(entryDefinitions).forEach(type => {
+                    document.getElementById(entryDefinitions[type].container)
+                        .replaceChildren();
+
+                    entryCounts[type] = 0;
+
+                    (Array.isArray(data[type]) ? data[type] : [])
+                        .forEach(item => addEntry(type, item));
+                });
+
+                loadingData = false;
+            } else {
+                const studentName = localStorage.getItem("studentName") || "";
+                const studentEmail = localStorage.getItem("studentEmail") || "";
+
+                document.getElementById("resumeName").value = studentName;
+                document.getElementById("resumeEmail").value = studentEmail;
+
+                addEducation();
+                addProject();
+                addExperience();
+                addCertification();
+            }
+
+            updatePreview();
+        }
+
+        document.getElementById("resumeForm").addEventListener("input", () => {
+            updatePreview();
+            saveQuietly();
+        });
+
+        document.getElementById("saveResume").addEventListener("click", saveResume);
+
+        document.getElementById("printResume").addEventListener("click", () => {
+            if (!getValue("resumeName")) {
+                alert("Please enter your full name before printing.");
+                document.getElementById("resumeName").focus();
+                return;
+            }
+
+            updatePreview();
+            window.print();
+        });
+
+        document.getElementById("clearResume").addEventListener("click", () => {
+            if (!confirm("Are you sure you want to clear all resume details?")) return;
+
+            localStorage.removeItem("placeprepResume");
+            loadingData = true;
+            document.getElementById("resumeForm").reset();
+
+            Object.keys(entryDefinitions).forEach(type => {
+                document.getElementById(entryDefinitions[type].container)
+                    .replaceChildren();
+                entryCounts[type] = 0;
+            });
+
+            loadingData = false;
+            addEducation();
+            addProject();
+            addExperience();
+            addCertification();
+            updatePreview();
+
+            document.getElementById("resumeMessage").textContent =
+                "Resume form cleared.";
+        });
+
+        loadResume();
+    </script>
+</body>
+</html>

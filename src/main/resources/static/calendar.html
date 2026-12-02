@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Calendar | PlacePrep</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="dashboard-main">
+    <h1>📅 Placement Calendar</h1>
+    <p>Organize your study schedule and important dates.</p>
+    <p><a href="dashboard.html">← Back to Dashboard</a></p>
+
+    <section class="stat-card">
+        <h2>Add an Event</h2>
+        <form id="eventForm">
+            <label for="eventName">Event name</label><br>
+            <input id="eventName" required maxlength="100"
+                   placeholder="Example: Java interview practice"><br><br>
+
+            <label for="eventDate">Event date</label><br>
+            <input id="eventDate" type="date" required><br><br>
+
+            <label for="eventType">Event type</label><br>
+            <select id="eventType">
+                <option>Study Session</option>
+                <option>Placement Drive</option>
+                <option>Interview</option>
+                <option>Deadline</option>
+                <option>Other</option>
+            </select><br><br>
+
+            <button type="submit">Add Event</button>
+        </form>
+    </section>
+
+    <section class="stat-card">
+        <h2>Upcoming Events</h2>
+        <div id="eventList"></div>
+    </section>
+</main>
+
+<script>
+const eventForm = document.getElementById("eventForm");
+const eventList = document.getElementById("eventList");
+
+function getEvents() {
+    return JSON.parse(localStorage.getItem("placeprepEvents") || "[]");
+}
+
+function renderEvents() {
+    const events = getEvents().sort((a, b) => a.date.localeCompare(b.date));
+    eventList.replaceChildren();
+
+    if (events.length === 0) {
+        eventList.textContent = "No events added yet.";
+        return;
+    }
+
+    events.forEach(event => {
+        const card = document.createElement("div");
+        card.className = "stat-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = event.name;
+
+        const date = document.createElement("p");
+        date.textContent = "Date: " + event.date;
+
+        const type = document.createElement("p");
+        type.textContent = "Type: " + event.type;
+
+        const remove = document.createElement("button");
+        remove.textContent = "Remove";
+        remove.onclick = () => {
+            const remaining = getEvents().filter(item => item.id !== event.id);
+            localStorage.setItem("placeprepEvents", JSON.stringify(remaining));
+            renderEvents();
+        };
+
+        card.append(heading, date, type, remove);
+        eventList.appendChild(card);
+    });
+}
+
+eventForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const events = getEvents();
+    events.push({
+        id: Date.now().toString(),
+        name: document.getElementById("eventName").value.trim(),
+        date: document.getElementById("eventDate").value,
+        type: document.getElementById("eventType").value
+    });
+
+    localStorage.setItem("placeprepEvents", JSON.stringify(events));
+    eventForm.reset();
+    renderEvents();
+});
+
+renderEvents();
+</script>
+</body>
+</html>
